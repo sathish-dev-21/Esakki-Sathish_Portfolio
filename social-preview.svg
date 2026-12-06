@@ -1,17 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f6f5f0"/>
-  <rect x="790" y="0" width="410" height="630" fill="#315a49"/>
-  <circle cx="92" cy="94" r="25" fill="#315a49"/>
-  <text x="92" y="101" fill="#fffefa" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">ES</text>
-  <text x="140" y="100" fill="#1e2823" font-family="Arial, sans-serif" font-size="23" font-weight="700">ESAKKI SATHISH</text>
-  <text x="86" y="245" fill="#315a49" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">FRONTEND DEVELOPER</text>
-  <text x="82" y="335" fill="#1e2823" font-family="Arial, sans-serif" font-size="62" font-weight="600" letter-spacing="-3">Websites that feel</text>
-  <text x="82" y="412" fill="#315a49" font-family="Arial, sans-serif" font-size="62" font-weight="600" letter-spacing="-3">clear and considered.</text>
-  <text x="86" y="487" fill="#68716b" font-family="Arial, sans-serif" font-size="23">Responsive interfaces · HTML · CSS · JavaScript</text>
-  <text x="870" y="214" fill="#d3d9d0" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3">MY APPROACH</text>
-  <text x="868" y="302" fill="#fffefa" font-family="Arial, sans-serif" font-size="47" font-weight="600">Good design</text>
-  <text x="868" y="363" fill="#fffefa" font-family="Arial, sans-serif" font-size="47" font-weight="600">makes room</text>
-  <text x="868" y="424" fill="#e7ae8f" font-family="Arial, sans-serif" font-size="47" font-weight="600">to breathe.</text>
-  <path d="M870 468h245" stroke="#90a396" stroke-width="2"/>
-  <text x="870" y="510" fill="#d3d9d0" font-family="Arial, sans-serif" font-size="16" letter-spacing="2">DESIGN WITH INTENTION</text>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#080d16"/>
+      <stop offset="1" stop-color="#102849"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#328df0" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#328df0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="850" cy="310" r="360" fill="url(#glow)"/>
+  <g fill="none" stroke="#77baff" stroke-opacity=".22">
+    <path d="M715 76h440v310H715z" transform="rotate(18 935 231)"/>
+    <circle cx="892" cy="304" r="203"/>
+    <circle cx="892" cy="304" r="166"/>
+    <path d="M610 510h590M650 550h550M735 590h465M762 80v420m54-420v420m54-420v420m54-420v420m54-420v420"/>
+  </g>
+  <path d="M810 230q24-90 105-73 80-7 111 85l34 211H770z" fill="#192f4a" stroke="#71b4f8" stroke-opacity=".58" stroke-width="3"/>
+  <path d="M823 230q10-77 82-81 70 3 98 77l-26 15-15-37-35 8-44-11-40 43z" fill="#526f8d"/>
+  <path d="M820 256h185l-22 28H832z" fill="#102037" stroke="#6bbaff" stroke-width="3"/>
+  <path d="m850 328 130-40 47 142-197 37z" fill="#243f5d" stroke="#6f9bc6" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M70 86h54v54H70z" fill="#247fee"/>
+  <path d="M83 99h28v6H90v6h18v6H90v8h22v6H83z" fill="#fff"/>
+  <text x="146" y="122" fill="#d9eaff" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="4">FREE FIRE GUILD</text>
+  <text x="74" y="258" fill="#78baff" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="5">YOUR NEXT SQUAD</text>
+  <text x="67" y="354" fill="#f2f6ff" font-family="Arial,sans-serif" font-size="76" font-weight="800" letter-spacing="-2">FIND YOUR</text>
+  <text x="67" y="445" fill="#78baff" font-family="Arial,sans-serif" font-size="84" font-weight="800" letter-spacing="-2">SQUAD.</text>
+  <text x="73" y="511" fill="#a5b7d0" font-family="Arial,sans-serif" font-size="20">Meet the guild. Make your move. Apply to join.</text>
+  <path d="M73 545h480" stroke="#398eed" stroke-width="2"/>
+  <text x="73" y="580" fill="#6e89aa" font-family="Arial,sans-serif" font-size="13" letter-spacing="4">GUILD RECRUITMENT / 2026</text>
 </svg>

@@ -1,234 +1,301 @@
-const menuButton = document.querySelector('.nav-toggle');
-const navMenu = document.querySelector('#primary-navigation');
-const navLinks = document.querySelectorAll('.nav-link');
-const sections = document.querySelectorAll('main section[id]');
-const inquiryForm = document.querySelector('#inquiryForm');
+"use strict";
 
-function setMenuOpen(isOpen) {
-    if (!menuButton || !navMenu) return;
-
-    menuButton.setAttribute('aria-expanded', String(isOpen));
-    menuButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-    navMenu.classList.toggle('is-open', isOpen);
-}
-
-if (menuButton && navMenu) {
-    menuButton.addEventListener('click', () => {
-        setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
-    });
-
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => setMenuOpen(false));
-    });
-
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-            setMenuOpen(false);
-            menuButton.focus();
+// Edit guild details, rules, links, and the admin's WhatsApp number here.
+const GUILD_CONFIG = {
+    name: "NIGHTFALL UNIT",
+    initials: "NU",
+    tagline: "DROP IN. LOCK IN. RISE TOGETHER.",
+    intro: "A placeholder introduction for your Free Fire squad. Tell visitors what kind of guild you are building and what makes your team yours.",
+    recruitmentStatus: "RECRUITMENT STATUS · EDIT THIS",
+    description: "A squad built on skill, respect, and showing up for each other. Replace this with your guild description.",
+    guildId: "YOUR GUILD ID",
+    region: "YOUR SERVER / REGION",
+    level: "LEVEL 00",
+    memberCount: "YOUR MEMBER COUNT",
+    activity: "EDIT STATUS",
+    leaders: [
+        {
+            role: "Guild Leader",
+            name: "LEADER NAME",
+            ign: "LEADER IGN",
+            initials: "GL",
+            bio: "Replace with a short leader profile."
+        },
+        {
+            role: "Co-Leader",
+            name: "CO-LEADER NAME",
+            ign: "CO-LEADER IGN",
+            initials: "CL",
+            bio: "Replace with a short co-leader profile."
         }
-    });
+    ],
+    rules: [
+        { title: "YOUR FIRST RULE", detail: "Replace this with one clear guild rule." },
+        { title: "YOUR SECOND RULE", detail: "Replace this with one clear guild rule." },
+        { title: "YOUR THIRD RULE", detail: "Replace this with one clear guild rule." },
+        { title: "YOUR FOURTH RULE", detail: "Replace this with one clear guild rule." }
+    ],
+    socials: {
+        youtube: "",
+        instagram: "",
+        discord: ""
+    },
+    whatsappNumber: ""
+};
 
-    document.addEventListener('click', event => {
-        if (!event.target.closest('.navbar')) setMenuOpen(false);
-    });
+const byId = (id) => document.getElementById(id);
+const safeUrl = (value) => {
+    if (typeof value !== "string" || !value.trim()) return "";
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch {
+        return "";
+    }
+};
 
-    window.matchMedia('(min-width: 761px)').addEventListener('change', event => {
-        if (event.matches) setMenuOpen(false);
-    });
-}
-
-function setActiveLink(sectionId) {
-    navLinks.forEach(link => {
-        if (link.getAttribute('href') === `#${sectionId}`) {
-            link.setAttribute('aria-current', 'location');
-        } else {
-            link.removeAttribute('aria-current');
-        }
-    });
-}
-
-if ('IntersectionObserver' in window) {
-    const sectionObserver = new IntersectionObserver(entries => {
-        const visibleSections = entries
-            .filter(entry => entry.isIntersecting)
-            .sort((first, second) => second.intersectionRatio - first.intersectionRatio);
-
-        if (visibleSections.length) setActiveLink(visibleSections[0].target.id);
-    }, {
-        rootMargin: '-30% 0px -55% 0px',
-        threshold: [0, 0.15, 0.35, 0.6]
-    });
-
-    sections.forEach(section => sectionObserver.observe(section));
-}
-
-if (inquiryForm) {
-    const emailAddress = 'esakkisathish92@gmail.com';
-    const fieldNames = [
-        'fullName',
-        'email',
-        'phone',
-        'projectType',
-        'description',
-        'budget',
-        'deadline',
-        'source'
+function renderSocialLinks(target, includeDiscord) {
+    if (!target) return;
+    const platforms = [
+        ["youtube", "YouTube"],
+        ["instagram", "Instagram"]
     ];
-    const formMessage = document.querySelector('#formMessage');
-    const submitButton = inquiryForm.querySelector('button[type="submit"]');
-    const deadlineField = document.querySelector('#deadline');
-
-    inquiryForm.noValidate = true;
-
-    function localDateString(date) {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        return `${year}-${month}-${day}`;
-    }
-
-    if (deadlineField) deadlineField.min = localDateString(new Date());
-
-    function fieldError(fieldName, value) {
-        switch (fieldName) {
-            case 'fullName':
-                return value.trim().length >= 2 ? '' : 'Please enter your name (at least 2 characters).';
-            case 'email': {
-                const emailField = document.querySelector('#email');
-                return emailField.validity.valid && value.trim()
-                    ? ''
-                    : 'Enter a valid email address, for example name@example.com.';
-            }
-            case 'phone': {
-                const digits = value.replace(/\D/g, '');
-                const allowedCharacters = /^[0-9\s()+.-]+$/.test(value);
-                return allowedCharacters && digits.length >= 7 && digits.length <= 15
-                    ? ''
-                    : 'Enter a phone number with 7 to 15 digits.';
-            }
-            case 'projectType':
-            case 'budget':
-            case 'source':
-                return value ? '' : 'Please choose an option.';
-            case 'description':
-                return value.trim().length >= 10
-                    ? ''
-                    : 'Please add at least 10 characters about your project.';
-            case 'deadline':
-                return value && value >= localDateString(new Date())
-                    ? ''
-                    : 'Choose today or a future date.';
-            default:
-                return '';
+    if (includeDiscord) platforms.push(["discord", "Discord"]);
+    target.replaceChildren();
+    platforms.forEach(([key, label]) => {
+        const url = safeUrl(GUILD_CONFIG.socials[key]);
+        const link = document.createElement(url ? "a" : "span");
+        link.className = `social-link${url ? "" : " is-placeholder"}`;
+        if (url) {
+            link.href = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.setAttribute("aria-label", `${label} (opens in a new tab)`);
+        } else {
+            link.setAttribute("aria-label", `${label} link not configured`);
         }
-    }
+        link.innerHTML = `<span aria-hidden="true">${key === "youtube" ? "▶" : key === "instagram" ? "◎" : "◉"}</span>${label}${url ? "" : " · ADD LINK"}`;
+        target.append(link);
+    });
+}
 
-    function showFieldError(field, message) {
-        const errorElement = document.querySelector(`#${field.id}Error`);
-        field.setAttribute('aria-invalid', String(Boolean(message)));
-        if (errorElement) errorElement.textContent = message;
-        return !message;
-    }
+function renderGuildDetails() {
+    const brandName = GUILD_CONFIG.name || "GUILD NAME";
+    document.title = `${brandName} — Free Fire Guild Recruitment`;
+    byId("heroTitle").innerHTML = `${escapeHtml(brandName)}<br><span>YOUR SQUAD.</span>`;
+    byId("heroTagline").textContent = GUILD_CONFIG.tagline;
+    byId("heroIntro").textContent = GUILD_CONFIG.intro;
+    byId("heroStatus").textContent = GUILD_CONFIG.recruitmentStatus;
+    byId("guildStory").textContent = GUILD_CONFIG.description;
+    byId("footerDescription").textContent = GUILD_CONFIG.description;
+    byId("brandName").textContent = brandName;
+    byId("footerBrandName").textContent = brandName;
+    byId("copyrightName").textContent = brandName;
+    byId("brandMark").textContent = GUILD_CONFIG.initials;
+    byId("footerBrandMark").textContent = GUILD_CONFIG.initials;
+    byId("currentYear").textContent = new Date().getFullYear();
 
-    function validateField(fieldName) {
-        const field = document.getElementById(fieldName);
-        if (!field) return true;
-        return showFieldError(field, fieldError(fieldName, field.value));
-    }
+    const stats = [
+        ["Guild ID", GUILD_CONFIG.guildId],
+        ["Region / Server", GUILD_CONFIG.region],
+        ["Guild Level", GUILD_CONFIG.level],
+        ["Members", GUILD_CONFIG.memberCount],
+        ["Activity", GUILD_CONFIG.activity]
+    ];
+    byId("guildStats").replaceChildren(...stats.map(([label, value]) => {
+        const card = document.createElement("article");
+        card.className = "stat-card reveal";
+        const heading = document.createElement("span");
+        heading.className = "stat-label";
+        heading.textContent = label;
+        const detail = document.createElement("strong");
+        detail.className = "stat-value";
+        detail.textContent = value;
+        card.append(heading, detail);
+        return card;
+    }));
 
-    function validateServices() {
-        const checkboxes = inquiryForm.querySelectorAll('input[name="services"]');
-        const errorElement = document.querySelector('#servicesError');
-        const hasSelection = Array.from(checkboxes).some(checkbox => checkbox.checked);
+    byId("leaderGrid").replaceChildren(...GUILD_CONFIG.leaders.map((leader, index) => {
+        const card = document.createElement("article");
+        card.className = "leader-card reveal";
+        card.innerHTML = `<div class="leader-portrait" aria-hidden="true"><div class="portrait-silhouette">${escapeHtml(leader.initials || "??")}</div><span class="portrait-index">PLAYER / 0${index + 1}</span></div>
+            <div class="leader-info"><p class="leader-role">${escapeHtml(leader.role)}</p><h3>${escapeHtml(leader.name)}</h3><p class="leader-ign">${escapeHtml(leader.ign)}</p><p class="leader-bio">${escapeHtml(leader.bio)}</p></div>`;
+        return card;
+    }));
+    byId("rulesGrid").replaceChildren(...GUILD_CONFIG.rules.map((rule, index) => {
+        const card = document.createElement("article");
+        card.className = "rule-card reveal";
+        card.innerHTML = `<span class="rule-index" aria-hidden="true">0${index + 1}</span><div><h3>${escapeHtml(rule.title)}</h3><p>${escapeHtml(rule.detail)}</p></div>`;
+        return card;
+    }));
 
-        checkboxes.forEach(checkbox => {
-            checkbox.setAttribute('aria-invalid', String(!hasSelection));
-        });
-        if (errorElement) {
-            errorElement.textContent = hasSelection ? '' : 'Select at least one service.';
-        }
-        return hasSelection;
-    }
+    renderSocialLinks(byId("footerSocials"), true);
+}
 
-    fieldNames.forEach(fieldName => {
-        const field = document.getElementById(fieldName);
-        if (!field) return;
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+}
 
-        field.addEventListener('blur', () => validateField(fieldName));
-        field.addEventListener('input', () => {
-            if (field.hasAttribute('aria-invalid')) validateField(fieldName);
-        });
-        field.addEventListener('change', () => validateField(fieldName));
+function initializeNavigation() {
+    const toggle = document.querySelector(".nav-toggle");
+    const menu = byId("primary-navigation");
+    const closeMenu = () => {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open navigation menu");
+        menu.classList.remove("is-open");
+    };
+    toggle.addEventListener("click", () => {
+        const isOpen = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!isOpen));
+        toggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+        menu.classList.toggle("is-open", !isOpen);
+    });
+    menu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) closeMenu();
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+    });
+    document.addEventListener("click", (event) => {
+        if (!menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
     });
 
-    inquiryForm.querySelectorAll('input[name="services"]').forEach(checkbox => {
-        checkbox.addEventListener('change', validateServices);
-    });
+    if ("IntersectionObserver" in window) {
+        const sections = document.querySelectorAll("main section[id]");
+        const linkBySection = new Map(
+            [...document.querySelectorAll(".nav-link[href^='#']")].map((link) => [link.hash.slice(1), link])
+        );
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                document.querySelectorAll(".nav-link[aria-current='location']").forEach((link) => link.removeAttribute("aria-current"));
+                linkBySection.get(entry.target.id)?.setAttribute("aria-current", "location");
+            });
+        }, { rootMargin: "-30% 0px -60% 0px" });
+        sections.forEach((section) => sectionObserver.observe(section));
+    }
+}
 
-    inquiryForm.addEventListener('submit', async event => {
+function initializeReveals() {
+    const elements = document.querySelectorAll(".reveal");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+        elements.forEach((element) => element.classList.add("is-visible"));
+        return;
+    }
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+        });
+    }, { threshold: .12, rootMargin: "0px 0px -35px 0px" });
+    elements.forEach((element) => observer.observe(element));
+}
+
+function validationMessage(field) {
+    if (field.validity.valueMissing) return field.type === "checkbox" ? "Please confirm that you have read the guild rules." : "Please complete this required field.";
+    if (field.validity.typeMismatch) return "Please enter a valid value.";
+    if (field.validity.patternMismatch) return "Enter a Free Fire UID using 6–20 digits.";
+    if (field.validity.rangeUnderflow) return `Enter a value of at least ${field.min}.`;
+    if (field.validity.rangeOverflow) return `Enter a value no greater than ${field.max}.`;
+    if (field.validity.tooShort) return `Please enter at least ${field.minLength} characters.`;
+    return "Please check this field.";
+}
+
+function initializeApplicationForm() {
+    const form = byId("applicationForm");
+    const dialog = byId("reviewDialog");
+    const summary = byId("reviewSummary");
+    const status = byId("formMessage");
+    const dialogStatus = byId("dialogStatus");
+    let reviewedValues = null;
+    const fields = [...form.querySelectorAll("input, select, textarea")];
+
+    const clearFieldError = (field) => {
+        field.removeAttribute("aria-invalid");
+        const error = byId(`${field.id}Error`);
+        if (error) error.textContent = "";
+    };
+    const validate = () => {
+        let firstInvalid = null;
+        fields.forEach((field) => {
+            clearFieldError(field);
+            if (field.checkValidity()) return;
+            firstInvalid ||= field;
+            field.setAttribute("aria-invalid", "true");
+            const error = byId(`${field.id}Error`);
+            if (error) error.textContent = validationMessage(field);
+        });
+        if (firstInvalid) {
+            firstInvalid.focus();
+            status.textContent = "Please correct the highlighted fields before reviewing.";
+            return false;
+        }
+        status.textContent = "";
+        return true;
+    };
+    const collectValues = () => {
+        const data = new FormData(form);
+        return fields.map((field) => ({
+            label: form.querySelector(`label[for="${field.id}"]`)?.textContent.replace("*", "").replace("(optional)", "").trim() || "Guild rules agreement",
+            value: field.type === "checkbox" ? (field.checked ? "Agreed" : "") : String(data.get(field.name) || "").trim(),
+            wide: ["maps", "guildDetails"].includes(field.name)
+        })).filter((item) => item.value);
+    };
+    const openReview = () => {
+        reviewedValues = collectValues();
+        summary.replaceChildren(...reviewedValues.map((item) => {
+            const row = document.createElement("div");
+            row.className = `review-item${item.wide ? " review-item-wide" : ""}`;
+            const label = document.createElement("span");
+            label.textContent = item.label;
+            const value = document.createElement("strong");
+            value.textContent = item.value;
+            row.append(label, value);
+            return row;
+        }));
+        dialogStatus.textContent = "";
+        dialog.showModal();
+    };
+
+    fields.forEach((field) => field.addEventListener("input", () => {
+        if (field.getAttribute("aria-invalid") === "true" && field.checkValidity()) clearFieldError(field);
+        status.textContent = "";
+    }));
+    form.addEventListener("submit", (event) => {
         event.preventDefault();
-
-        const honeypot = inquiryForm.elements.namedItem('_honey');
-        if (honeypot && honeypot.value) return;
-
-        const validFields = fieldNames.map(validateField);
-        const servicesAreValid = validateServices();
-        const isFormValid = validFields.every(Boolean) && servicesAreValid;
-
-        if (!isFormValid) {
-            formMessage.textContent = 'Please review the highlighted fields and try again.';
-            formMessage.classList.add('error');
-            formMessage.classList.remove('success');
-
-            const firstInvalidField = inquiryForm.querySelector('[aria-invalid="true"]');
-            if (firstInvalidField) firstInvalidField.focus();
+        if (validate()) openReview();
+    });
+    document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+    document.querySelector(".dialog-edit").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+    });
+    byId("whatsappSubmit").addEventListener("click", () => {
+        const number = String(GUILD_CONFIG.whatsappNumber || "").replace(/\D/g, "");
+        if (!number) {
+            dialogStatus.textContent = "WhatsApp is not configured yet. Add the guild admin's number in GUILD_CONFIG to enable this option.";
             return;
         }
-
-        const originalButtonText = submitButton.textContent;
-        submitButton.disabled = true;
-        submitButton.textContent = 'Sending…';
-        formMessage.textContent = 'Sending your inquiry…';
-        formMessage.classList.remove('success', 'error');
-
-        try {
-            const formData = new FormData(inquiryForm);
-            const selectedServices = Array.from(
-                inquiryForm.querySelectorAll('input[name="services"]:checked')
-            ).map(checkbox => checkbox.value);
-            formData.set('services_selected', selectedServices.join(', '));
-
-            const response = await fetch(`https://formsubmit.co/ajax/${emailAddress}`, {
-                method: 'POST',
-                body: formData,
-                headers: { Accept: 'application/json' }
-            });
-            const result = await response.json();
-
-            if (!response.ok || (result.success !== true && result.success !== 'true')) {
-                throw new Error(result.message || 'The form service could not accept the inquiry.');
-            }
-
-            inquiryForm.reset();
-            fieldNames.forEach(fieldName => {
-                const field = document.getElementById(fieldName);
-                if (field) showFieldError(field, '');
-            });
-            inquiryForm.querySelectorAll('input[name="services"]').forEach(checkbox => {
-                checkbox.setAttribute('aria-invalid', 'false');
-            });
-            document.querySelector('#servicesError').textContent = '';
-            formMessage.textContent = 'Thank you — your inquiry has been sent. I’ll get back to you soon.';
-            formMessage.classList.add('success');
-            formMessage.classList.remove('error');
-        } catch (error) {
-            console.error('Inquiry submission failed:', error);
-            formMessage.textContent = 'Your inquiry could not be sent. Please try again or email me directly.';
-            formMessage.classList.add('error');
-            formMessage.classList.remove('success');
-        } finally {
-            submitButton.disabled = false;
-            submitButton.textContent = originalButtonText;
+        if (number.length < 8 || number.length > 15) {
+            dialogStatus.textContent = "The WhatsApp number in GUILD_CONFIG must include the country code and contain 8–15 digits.";
+            return;
         }
+        if (!reviewedValues) return;
+        const message = [
+            `Player application — ${GUILD_CONFIG.name}`,
+            "",
+            ...reviewedValues.map(({ label, value }) => `${label}: ${value}`),
+        ].join("\n");
+        const whatsappUrl = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        dialogStatus.textContent = "WhatsApp opened. Review your message and press Send there to submit your application.";
     });
 }
+
+renderGuildDetails();
+initializeNavigation();
+initializeApplicationForm();
+initializeReveals();
