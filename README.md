@@ -1,80 +1,52 @@
-🌐 Personal Portfolio Website
+# Esakki Sathish — Frontend Developer Portfolio
 
-Welcome to my personal portfolio website!
-This website showcases my skills, projects, learning journey, and experience as a passionate web developer.
+A lightweight, responsive portfolio built with plain HTML, CSS, and JavaScript. It introduces my frontend services, selected projects, certificate, and a client inquiry form.
 
-🚀 About Me
+## View the portfolio
 
-Hi, I'm Esakki Sathish, an ECE student and aspiring Web Developer interested in building modern, responsive, and user-friendly websites.
+This project has no build step or package dependencies.
 
-I'm continuously improving my skills in HTML, CSS, JavaScript, and modern web technologies while working on real-world projects and exploring freelance and internship opportunities.
+1. Download or clone this repository.
+2. Open `index.html` in a browser.
 
-✨ Features
+For the closest match to a hosted site, open the folder in VS Code and use a local static server. The portfolio and its project screenshots work offline; opening external live demos or submitting the inquiry form needs an internet connection.
 
-- 🎨 Clean and modern UI
-- 📱 Fully responsive design
-- 👨‍💻 About Me section
-- 🛠️ Skills & technologies
-- 💻 Projects showcase
-- 📄 Resume section
-- 📬 Contact section
-- 🔗 Social media & GitHub links
+## What's included
 
-🛠️ Technologies Used
+- `index.html` — page content, SEO and social metadata, project links, and inquiry form.
+- `style.css` — design tokens, responsive layouts, and reduced-motion styles.
+- `script.js` — accessible mobile navigation, active section indicator, and client-side form validation/submission.
+- `certificate.jpeg` — frontend developer internship certificate.
+- `kumar-photography-preview.jpg` and `climatact-preview.jpg` — screenshots of the live project websites.
+- `favicon.svg` — portfolio favicon.
+- `social-preview.svg` — social sharing preview artwork.
 
-- HTML5
-- CSS3
-- JavaScript
-- Git & GitHub
-- Responsive Web Design
+## Featured projects
 
-📂 Featured Projects
+### Kumar Photography
 
-📝 To-Do List App
+A visual-first photography and video-editing studio portfolio.
 
-A simple task management web application built using HTML.
+- [Live website](https://kumarphotography.vercel.app/)
+- [GitHub repository](https://github.com/sathish-dev-21/kumarphotography-)
 
-🏨 Hotel Feedback Form
+### Climatact
 
-A responsive feedback form created to collect hotel customer feedback.
+A weather dashboard with current conditions, hourly and five-day forecasts, and light and dark themes.
 
-🎨 Photography Portfolio
+- [Live website](https://climatact-drab.vercel.app/)
+- [GitHub repository](https://github.com/sathish-dev-21/climatact)
 
-A photography portfolio website designed to showcase photography work with a clean and visual-focused layout.
+## Contact form
 
-«More projects will be added as I continue learning and building.»
+The inquiry form submits through [FormSubmit](https://formsubmit.co/) to `esakkisathish92@gmail.com`. FormSubmit is an external service; submissions require an internet connection. If its account setup or email verification is not complete, visitors can use the direct email link instead.
 
-🌱 Currently Learning
+## Before deploying
 
-- Advanced CSS
-- JavaScript
-- Responsive Web Design
-- Frontend Development
-- Git & GitHub
-- Modern Web Development
+- Update the Open Graph image URL in `index.html` to the absolute HTTPS URL of `social-preview.svg` on the deployed site. Social sharing crawlers generally need an absolute image URL.
+- Add the deployed site URL to the social metadata if a canonical portfolio URL is available.
+- Test the contact form and verify that the certificate link opens.
 
-🎯 My Goal
+## Notes
 
-My goal is to become a skilled Full-Stack Web Developer by continuously learning, building real-world projects, and gaining professional experience through internships and freelance opportunities.
-
-📸 Portfolio Preview
-
-Add your portfolio screenshots here.
-
-![Portfolio Preview](./assets/portfolio-preview.png)
-
-🌐 Live Website
-
-🔗 Portfolio: Add your live portfolio URL here
-
-📬 Contact
-
-- 📧 Email: Add your email here
-- 💼 LinkedIn: Add your LinkedIn profile
-- 🐙 GitHub: Add your GitHub profile
-
----
-
-⭐ If you find this project interesting, feel free to explore my repositories and follow my development journey!
-
-Built with ❤️ by Esakki Sathish
+The original README mentioned a to-do app and hotel feedback form, a resume section, and several placeholder URLs. Those do not appear in the current website, so they were removed to keep the project documentation accurate. The existing live project links, certificate, email address, GitHub profile, LinkedIn profile, and inquiry form have been preserved.
