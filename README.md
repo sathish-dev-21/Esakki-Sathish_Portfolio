@@ -14,6 +14,6 @@ Edit the `GUILD_CONFIG` object near the top of `script.js`. It contains the guil
 - Add real YouTube, Instagram, and Discord links as full `https://` URLs. Unconfigured links stay non-clickable.
 - Set `whatsappNumber` to the guild admin's number including country code and digits only (no `+`, spaces, or punctuation). It is blank by default. Applicants review their details first, then must press **Send** in WhatsApp; the form does not send or store applications itself.
 - Update the labeled inputs and options in `index.html` if you want to change the application questions.
-- Replace `favicon.svg` with a guild logo if available. The leader portraits and hero character are CSS placeholder artwork.
+- Replace `favicon.svg` with a guild logo if available. Leader portraits use CSS placeholder artwork; the hero displays the animated Garena logo from `garena-logo.png`.
 
 The application never asks for passwords, OTPs, or account login details. The site is fan-made and is not an official Garena website.
