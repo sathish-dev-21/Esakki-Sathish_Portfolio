@@ -63,7 +63,6 @@ if ('IntersectionObserver' in window) {
 }
 
 if (inquiryForm) {
-    const emailAddress = 'esakkisathish92@gmail.com';
     const fieldNames = [
         'fullName',
         'email',
@@ -167,6 +166,7 @@ if (inquiryForm) {
 
     inquiryForm.addEventListener('submit', async event => {
         event.preventDefault();
+        if (submitButton.disabled) return;
 
         const honeypot = inquiryForm.elements.namedItem('_honey');
         if (honeypot && honeypot.value) return;
@@ -198,15 +198,17 @@ if (inquiryForm) {
             ).map(checkbox => checkbox.value);
             formData.set('services_selected', selectedServices.join(', '));
 
-            const response = await fetch(`https://formsubmit.co/ajax/${emailAddress}`, {
+            const response = await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
-                body: formData,
-                headers: { Accept: 'application/json' }
+                body: formData
             });
             const result = await response.json();
 
-            if (!response.ok || (result.success !== true && result.success !== 'true')) {
-                throw new Error(result.message || 'The form service could not accept the inquiry.');
+            if (!response.ok || !result || (result.success !== true && result.success !== 'true')) {
+                const serviceMessage = result && typeof result.message === 'string'
+                    ? result.message
+                    : 'The form service could not accept the inquiry.';
+                throw new Error(serviceMessage);
             }
 
             inquiryForm.reset();
@@ -222,8 +224,10 @@ if (inquiryForm) {
             formMessage.classList.add('success');
             formMessage.classList.remove('error');
         } catch (error) {
-            console.error('Inquiry submission failed:', error);
-            formMessage.textContent = 'Your inquiry could not be sent. Please try again or email me directly.';
+            const serviceMessage = error instanceof Error ? error.message : '';
+            formMessage.textContent = serviceMessage
+                ? `Your inquiry could not be sent: ${serviceMessage} Please try again or email me directly.`
+                : 'Your inquiry could not be sent. Please try again or email me directly.';
             formMessage.classList.add('error');
             formMessage.classList.remove('success');
         } finally {

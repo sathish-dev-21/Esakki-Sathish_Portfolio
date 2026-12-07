@@ -39,7 +39,7 @@ A weather dashboard with current conditions, hourly and five-day forecasts, and 
 
 ## Contact form
 
-The inquiry form submits through [FormSubmit](https://formsubmit.co/) to `esakkisathish92@gmail.com`. FormSubmit is an external service; submissions require an internet connection. If its account setup or email verification is not complete, visitors can use the direct email link instead.
+The inquiry form submits to [Web3Forms](https://web3forms.com/) through its official API endpoint. Its access key is included in the static page and is visible to visitors; restrict the key to your deployed domain in Web3Forms if supported. Form submissions require an internet connection. Visitors can also use the direct email link.
 
 ## Before deploying
 

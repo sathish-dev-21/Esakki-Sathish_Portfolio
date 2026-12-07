@@ -261,19 +261,19 @@
                     <p class="contact-small">Prefer email? You can reach me directly at the address above.</p>
                 </div>
 
-                <form id="inquiryForm" class="inquiry-form" action="https://formsubmit.co/esakkisathish92@gmail.com" method="POST">
-                    <input type="hidden" name="_subject" value="New Client Inquiry from Portfolio">
-                    <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_template" value="table">
+                <form id="inquiryForm" class="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="ebb30db6-cb69-431a-aaea-f6c185e85e54">
+                    <input type="hidden" name="subject" value="New Client Inquiry from Portfolio">
                     <div class="form-honeypot" aria-hidden="true">
                         <label for="website">Leave this field empty</label>
                         <input type="text" id="website" name="_honey" tabindex="-1" autocomplete="off">
+                        <input type="checkbox" name="botcheck" tabindex="-1" style="display: none;">
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
                             <label for="fullName">Your name <span aria-hidden="true">*</span></label>
-                            <input type="text" id="fullName" name="fullName" autocomplete="name" required minlength="2" aria-describedby="fullNameError">
+                            <input type="text" id="fullName" name="name" autocomplete="name" required minlength="2" aria-describedby="fullNameError">
                             <span class="error-message" id="fullNameError"></span>
                         </div>
                         <div class="form-group">
@@ -318,7 +318,7 @@
                     </fieldset>
                     <div class="form-group">
                         <label for="description">A little about your project <span aria-hidden="true">*</span></label>
-                        <textarea id="description" name="description" rows="4" required aria-describedby="descriptionError"></textarea>
+                        <textarea id="description" name="message" rows="4" required aria-describedby="descriptionError"></textarea>
                         <span class="error-message" id="descriptionError"></span>
                     </div>
                     <div class="form-row">
