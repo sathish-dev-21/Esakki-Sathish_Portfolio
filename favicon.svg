@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="15" fill="#0b1421"/>
-  <path d="M14 12h38v29L42 52H12V23z" fill="#247fee"/>
-  <path d="M20 20h25v6H28v5h15v6H28v6h18v6H20z" fill="#fff" font-family="Arial, sans-serif"/>
+  <path d="M12 12h40v29L41 52H12V23z" fill="#247fee"/>
+  <text x="32" y="39" fill="#fff" font-family="Arial,sans-serif" font-size="21" font-weight="800" text-anchor="middle">TL</text>
 </svg>

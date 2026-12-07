@@ -2,38 +2,46 @@
 
 // Edit guild details, rules, links, and the admin's WhatsApp number here.
 const GUILD_CONFIG = {
-    name: "NIGHTFALL UNIT",
-    initials: "NU",
-    tagline: "DROP IN. LOCK IN. RISE TOGETHER.",
-    intro: "A placeholder introduction for your Free Fire squad. Tell visitors what kind of guild you are building and what makes your team yours.",
-    recruitmentStatus: "RECRUITMENT STATUS · EDIT THIS",
-    description: "A squad built on skill, respect, and showing up for each other. Replace this with your guild description.",
-    guildId: "YOUR GUILD ID",
-    region: "YOUR SERVER / REGION",
-    level: "LEVEL 00",
-    memberCount: "YOUR MEMBER COUNT",
-    activity: "EDIT STATUS",
+    name: "TEAM LAZZY",
+    initials: "TL",
+    tagline: "BUILT TO CLUTCH",
+    intro: "Active Free Fire players. Clear team calls. Respect the squad and help every member improve.",
+    recruitmentStatus: "GUILD LEVEL 5 · INDIA · TAMIL NADU",
+    description: "TEAM LAZZY is a Free Fire guild built around activity, team communication, respect, and helping new members.",
+    guildId: "3053955567",
+    region: "India · Tamil Nadu",
+    level: "Level 5",
+    memberCount: "45 / 45",
+    activity: "106,968 pts",
     leaders: [
         {
             role: "Guild Leader",
-            name: "LEADER NAME",
-            ign: "LEADER IGN",
+            name: "TL.prime11",
+            ign: "UID 1130143334",
             initials: "GL",
-            bio: "Replace with a short leader profile."
+            bio: "Level 67 · Battle Royale · Rusher",
+            image: "assets/team-leader-logo.jpg"
         },
         {
             role: "Co-Leader",
-            name: "CO-LEADER NAME",
-            ign: "CO-LEADER IGN",
+            name: "TL.unfair10",
+            ign: "UID 1562891601",
             initials: "CL",
-            bio: "Replace with a short co-leader profile."
+            bio: "Level 67 · Clash Squad · Primary Rusher · English",
+            image: "assets/team-co-leader-logo.jpg"
         }
     ],
     rules: [
-        { title: "YOUR FIRST RULE", detail: "Replace this with one clear guild rule." },
-        { title: "YOUR SECOND RULE", detail: "Replace this with one clear guild rule." },
-        { title: "YOUR THIRD RULE", detail: "Replace this with one clear guild rule." },
-        { title: "YOUR FOURTH RULE", detail: "Replace this with one clear guild rule." }
+        { title: "Active-ah iru", detail: "Daily login pannu. 3 naal sollama inactive-na remove." },
+        { title: "Mic must", detail: "Match-la team calls and strategy pesanum." },
+        { title: "Respect", detail: "Thitturadhu, toxic behaviour koodadhu." },
+        { title: "No hack / cheat", detail: "Hack or mod APK use panna udane ban + remove." },
+        { title: "Guild matches", detail: "Scrims, custom rooms, tournaments-ku time-ku join pannu." },
+        { title: "Leader sollradha kelu", detail: "Leader / Co-leader decision-ku mariyadhai." },
+        { title: "Name change MUST", detail: "In-game name: TL.NAME11 (e.g. TL.RAJAI1). 24 hours-la maathu, illana remove." },
+        { title: "Leave panna munnadi", detail: "Guild-a leave panna munnadi leader-kitta sollu." },
+        { title: "Double guild koodadhu", detail: "TEAM LAZZY-ku mattum loyal-a iru." },
+        { title: "New members-ku help", detail: "Tips, sensitivity, settings share pannu." }
     ],
     socials: {
         youtube: "",
@@ -82,7 +90,7 @@ function renderSocialLinks(target, includeDiscord) {
 function renderGuildDetails() {
     const brandName = GUILD_CONFIG.name || "GUILD NAME";
     document.title = `${brandName} — Free Fire Guild Recruitment`;
-    byId("heroTitle").innerHTML = `${escapeHtml(brandName)}<br><span>YOUR SQUAD.</span>`;
+    byId("heroTitle").textContent = brandName;
     byId("heroTagline").textContent = GUILD_CONFIG.tagline;
     byId("heroIntro").textContent = GUILD_CONFIG.intro;
     byId("heroStatus").textContent = GUILD_CONFIG.recruitmentStatus;
@@ -100,7 +108,7 @@ function renderGuildDetails() {
         ["Region / Server", GUILD_CONFIG.region],
         ["Guild Level", GUILD_CONFIG.level],
         ["Members", GUILD_CONFIG.memberCount],
-        ["Activity", GUILD_CONFIG.activity]
+        ["Activity Points", GUILD_CONFIG.activity]
     ];
     byId("guildStats").replaceChildren(...stats.map(([label, value]) => {
         const card = document.createElement("article");
@@ -118,14 +126,14 @@ function renderGuildDetails() {
     byId("leaderGrid").replaceChildren(...GUILD_CONFIG.leaders.map((leader, index) => {
         const card = document.createElement("article");
         card.className = "leader-card reveal";
-        card.innerHTML = `<div class="leader-portrait" aria-hidden="true"><div class="portrait-silhouette">${escapeHtml(leader.initials || "??")}</div><span class="portrait-index">PLAYER / 0${index + 1}</span></div>
+        card.innerHTML = `<div class="leader-portrait" aria-hidden="true"><img src="${escapeHtml(leader.image)}" alt="" loading="lazy" decoding="async"><span class="portrait-index">PLAYER / 0${index + 1}</span></div>
             <div class="leader-info"><p class="leader-role">${escapeHtml(leader.role)}</p><h3>${escapeHtml(leader.name)}</h3><p class="leader-ign">${escapeHtml(leader.ign)}</p><p class="leader-bio">${escapeHtml(leader.bio)}</p></div>`;
         return card;
     }));
     byId("rulesGrid").replaceChildren(...GUILD_CONFIG.rules.map((rule, index) => {
         const card = document.createElement("article");
         card.className = "rule-card reveal";
-        card.innerHTML = `<span class="rule-index" aria-hidden="true">0${index + 1}</span><div><h3>${escapeHtml(rule.title)}</h3><p>${escapeHtml(rule.detail)}</p></div>`;
+        card.innerHTML = `<span class="rule-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><div><h3>${escapeHtml(rule.title)}</h3><p>${escapeHtml(rule.detail)}</p></div>`;
         return card;
     }));
 
@@ -241,7 +249,7 @@ function initializeApplicationForm() {
         return fields.map((field) => ({
             label: form.querySelector(`label[for="${field.id}"]`)?.textContent.replace("*", "").replace("(optional)", "").trim() || "Guild rules agreement",
             value: field.type === "checkbox" ? (field.checked ? "Agreed" : "") : String(data.get(field.name) || "").trim(),
-            wide: ["maps", "guildDetails"].includes(field.name)
+            wide: field.name === "maps"
         })).filter((item) => item.value);
     };
     const openReview = () => {

@@ -8,12 +8,12 @@ Open `index.html` in a browser, or serve this folder with any static-file server
 
 ## Personalize the guild
 
-Edit the `GUILD_CONFIG` object near the top of `script.js`. It contains the guild name and initials, tagline, description, guild ID/server/level/member status, leader profiles, rules, social URLs, and the WhatsApp admin number.
+Edit the `GUILD_CONFIG` object near the top of `script.js`. It contains TEAM LAZZY's name, tagline, guild ID/server/level/member activity, leader profiles, all ten rules, social URLs, and the WhatsApp admin number.
 
-- Replace all sample values marked `YOUR`, `EDIT`, or described as placeholders; change the rule cards to match your guild.
+- Update the guild details and rules in `GUILD_CONFIG` if they change. The guild logo and leader portraits are optimized images in `assets/`.
 - Add real YouTube, Instagram, and Discord links as full `https://` URLs. Unconfigured links stay non-clickable.
 - Set `whatsappNumber` to the guild admin's number including country code and digits only (no `+`, spaces, or punctuation). It is blank by default. Applicants review their details first, then must press **Send** in WhatsApp; the form does not send or store applications itself.
 - Update the labeled inputs and options in `index.html` if you want to change the application questions.
-- Replace `favicon.svg` with a guild logo if available. Leader portraits use CSS placeholder artwork; the hero displays the animated Garena logo from `garena-logo.png`.
+- Replace `favicon.svg` and the images in `assets/` if the guild branding or profile artwork changes. The hero uses the TEAM LAZZY logo; leader cards use the supplied leader and co-leader images.
 
 The application never asks for passwords, OTPs, or account login details. The site is fan-made and is not an official Garena website.
