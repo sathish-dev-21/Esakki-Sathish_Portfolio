@@ -1,19 +1,52 @@
-# Free Fire Guild Recruitment
+# Esakki Sathish — Frontend Developer Portfolio
 
-A responsive, no-build guild recruitment landing page made with plain HTML, CSS, and JavaScript. It includes guild and leadership details, editable rules, and a validated player profile application with an optional WhatsApp hand-off.
+A lightweight, responsive portfolio built with plain HTML, CSS, and JavaScript. It introduces my frontend services, selected projects, certificate, and a client inquiry form.
 
-## Run locally
+## View the portfolio
 
-Open `index.html` in a browser, or serve this folder with any static-file server. There are no package dependencies or build step. Google Fonts load when online; the page has system-font fallbacks.
+This project has no build step or package dependencies.
 
-## Personalize the guild
+1. Download or clone this repository.
+2. Open `index.html` in a browser.
 
-Edit the `GUILD_CONFIG` object near the top of `script.js`. It contains TEAM LAZZY's name, tagline, guild ID/server/level/member activity, leader profiles, all ten rules, social URLs, and the WhatsApp admin number.
+For the closest match to a hosted site, open the folder in VS Code and use a local static server. The portfolio and its project screenshots work offline; opening external live demos or submitting the inquiry form needs an internet connection.
 
-- Update the guild details and rules in `GUILD_CONFIG` if they change. The guild logo and leader portraits are optimized images in `assets/`.
-- Add real YouTube, Instagram, and Discord links as full `https://` URLs. Unconfigured links stay non-clickable.
-- Set `whatsappNumber` to the guild admin's number including country code and digits only (no `+`, spaces, or punctuation). It is blank by default. Applicants review their details first, then must press **Send** in WhatsApp; the form does not send or store applications itself.
-- Update the labeled inputs and options in `index.html` if you want to change the application questions.
-- Replace `favicon.svg` and the images in `assets/` if the guild branding or profile artwork changes. The hero uses the TEAM LAZZY logo; leader cards use the supplied leader and co-leader images.
+## What's included
 
-The application never asks for passwords, OTPs, or account login details. The site is fan-made and is not an official Garena website.
+- `index.html` — page content, SEO and social metadata, project links, and inquiry form.
+- `style.css` — design tokens, responsive layouts, and reduced-motion styles.
+- `script.js` — accessible mobile navigation, active section indicator, and client-side form validation/submission.
+- `certificate.jpeg` — frontend developer internship certificate.
+- `kumar-photography-preview.jpg` and `climatact-preview.jpg` — screenshots of the live project websites.
+- `favicon.svg` — portfolio favicon.
+- `social-preview.svg` — social sharing preview artwork.
+
+## Featured projects
+
+### Kumar Photography
+
+A visual-first photography and video-editing studio portfolio.
+
+- [Live website](https://kumarphotography.vercel.app/)
+- [GitHub repository](https://github.com/sathish-dev-21/kumarphotography-)
+
+### Climatact
+
+A weather dashboard with current conditions, hourly and five-day forecasts, and light and dark themes.
+
+- [Live website](https://climatact-drab.vercel.app/)
+- [GitHub repository](https://github.com/sathish-dev-21/climatact)
+
+## Contact form
+
+The inquiry form submits through [FormSubmit](https://formsubmit.co/) to `esakkisathish92@gmail.com`. FormSubmit is an external service; submissions require an internet connection. If its account setup or email verification is not complete, visitors can use the direct email link instead.
+
+## Before deploying
+
+- Update the Open Graph image URL in `index.html` to the absolute HTTPS URL of `social-preview.svg` on the deployed site. Social sharing crawlers generally need an absolute image URL.
+- Add the deployed site URL to the social metadata if a canonical portfolio URL is available.
+- Test the contact form and verify that the certificate link opens.
+
+## Notes
+
+The original README mentioned a to-do app and hotel feedback form, a resume section, and several placeholder URLs. Those do not appear in the current website, so they were removed to keep the project documentation accurate. The existing live project links, certificate, email address, GitHub profile, LinkedIn profile, and inquiry form have been preserved.
