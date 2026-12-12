@@ -37,6 +37,12 @@ A weather dashboard with current conditions, hourly and five-day forecasts, and 
 - [Live website](https://climatact-drab.vercel.app/)
 - [GitHub repository](https://github.com/sathish-dev-21/climatact)
 
+### TEAM LAZZY
+
+A Free Fire guild recruitment website with guild information, leadership, rules, social links, and a reviewed player application form using Web3Forms.
+
+- [GitHub repository](https://github.com/sathish-dev-21/team_lazzy)
+
 ## Contact form
 
 The inquiry form submits to [Web3Forms](https://web3forms.com/) through its official API endpoint. Its access key is included in the static page and is visible to visitors; restrict the key to your deployed domain in Web3Forms if supported. The notification uses the portfolio name as its From Name, and the submitter's email as Reply-To. Form submissions require an internet connection. Visitors can also use the direct email link.
